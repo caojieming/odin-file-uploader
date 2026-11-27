@@ -1,5 +1,5 @@
-const { Pool } = require("pg");
-const { argv } = require('node:process');
+import { Pool } from "pg";
+import { argv } from "node:process";
 
 // connects to .env file in root folder, this is needed here because just running this file misses the loadEnvFile() in app.js
 try {

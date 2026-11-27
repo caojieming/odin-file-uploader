@@ -1,7 +1,7 @@
-const { body, validationResult, matchedData } = require("express-validator");
-const bcrypt = require("bcryptjs");
-const db = require("../db/queries");
-const passport = require("../auth/authController");
+import { body, validationResult, matchedData } from "express-validator";
+import bcrypt from "bcryptjs";
+import db from "../db/queries.js";
+import passport from "../auth/authController.js";
 
 
 async function openHome(req, res) {
@@ -146,7 +146,7 @@ async function deleteMessage(req, res) {
 }
 
 
-module.exports = {
+export default {
   openHome,
   validateSignup,
   submitSignup,

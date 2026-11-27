@@ -1,5 +1,5 @@
-const { argv } = require('node:process');
-const { Pool } = require("pg");
+import { argv } from "node:process";
+import { Pool } from "pg";
 
 function getPool() {
   console.log(`Detected ${argv.length - 2} extra arg(s)`);
@@ -28,4 +28,4 @@ function getPool() {
   }
 }
 
-module.exports = getPool();
+export default getPool();

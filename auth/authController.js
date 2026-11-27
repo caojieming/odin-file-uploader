@@ -1,7 +1,7 @@
-const passport = require("passport");
-const LocalStrategy = require('passport-local').Strategy;
-const bcrypt = require("bcryptjs");
-const db = require("../db/queries");
+import passport from "passport";
+import { Strategy as LocalStrategy } from "passport-local";
+import bcrypt from "bcryptjs";
+import db from "../db/queries.js";
 
 // adds strategy to passport that searches for username in DB, and checks if the input password is correct
 passport.use(
@@ -42,4 +42,4 @@ passport.deserializeUser(async (username, done) => {
 });
 
 
-module.exports = passport;
+export default passport;

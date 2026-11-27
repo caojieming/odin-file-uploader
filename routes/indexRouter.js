@@ -1,6 +1,6 @@
-const { Router } = require("express");
+import { Router } from "express";
 const router = Router();
-const dbController = require("../controllers/dbController");
+import dbController from "../controllers/dbController.js";
 
 
 // NOTE TO SELF: ordering here matters, put /:A/B before /:A/:C, otherwise all pages that should be /:A/B will instead be assumed as /:A/:C
@@ -23,4 +23,4 @@ router.post("/message-form", dbController.validateMessage, dbController.submitMe
 router.post("/deleteMessage/:message_id", dbController.deleteMessage);
 
 
-module.exports = router;
+export default router;

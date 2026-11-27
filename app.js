@@ -1,14 +1,14 @@
-// load .env file if it exists
+// load .env file
 process.loadEnvFile();
 
-const path = require("node:path");
-const { Pool } = require("pg");
-const express = require("express");
-const expressSession = require("express-session");
-const { PrismaSessionStore } = require('@quixo3/prisma-session-store');
+import path from "node:path";
+import { Pool } from "pg";
+import express from "express";
+import expressSession from "express-session";
+import { PrismaSessionStore } from '@quixo3/prisma-session-store';
 
-const passport = require("./auth/authController");
-const { prisma } = require('./lib/prisma.js');
+import passport from "./auth/authController.js";
+import { prisma } from "./lib/prisma.js";
 
 
 const pool = new Pool({
@@ -20,6 +20,10 @@ const pool = new Pool({
 const app = express();
 
 // let code know we're using ejs as template engine as well as location of views folder
+import { fileURLToPath } from 'url';
+import { dirname } from 'path';
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
 app.set("views", path.join(__dirname, "views"));
 app.set("view engine", "ejs");
 
@@ -49,7 +53,7 @@ app.use(
 
 // middleware setup
 // app.use(expressSession({ secret: "cats", resave: false, saveUninitialized: false }));
-app.use(passport.expressSession());
+app.use(passport.session());
 app.use(express.urlencoded({ extended: false }));
 
 // allows user to be stored as currentUser in locals, so you won’t have to manually pass it into all of the controllers in which you need it (just reference locals.currentUser)
@@ -59,7 +63,7 @@ app.use((req, res, next) => {
 });
 
 // import + use routers
-const indexRouter = require("./routes/indexRouter");
+import indexRouter from "./routes/indexRouter.js";
 app.use("/", indexRouter);
 
 

@@ -5,9 +5,7 @@ Basically a stripped down version of Google Drive (or any other personal storage
 Deployed and live at: 
 
 TODO:
-- convert everything to ESM (currently a gross mix of ESM for prisma files and CommonJS everywhere else that bothers me)
-  - I'm confused: it previously ran just fine despite having mixed ESM and CommonJS, but now it throws an error.
-  - Whatever, just convert it
+- make a homepage
 
 
 ## Useful commands/other info

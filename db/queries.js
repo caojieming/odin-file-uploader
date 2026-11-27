@@ -1,4 +1,4 @@
-const pool = require("./pool");
+import pool from "./pool.js";
 
 
 async function getUser(username) {
@@ -88,7 +88,7 @@ async function deleteMessage(id) {
 }
 
 
-module.exports = {
+export default {
   getUser,
   getAllMessages,
   createUser,
