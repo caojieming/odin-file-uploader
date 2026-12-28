@@ -5,7 +5,15 @@ Basically a stripped down version of Google Drive (or any other personal storage
 Deployed and live at: 
 
 TODO:
-- make a homepage
+- try to sort out the mess that Prisma 7/8 is causing in my packages
+  - AFAIK, some packages (effect, mysql2) have security patches that work with Prisma 8, but I'm using Prisma 7; the only way to fix this is to wait for a Prisma 7 patch
+  - for now (workaround), I've added overrides for the packages connected to the Prisma 8 patch
+    - every now and then, remove those overrides to check if Prisma 7 has patched itself
+- make a homepage (or a temporary page to test/implement things)
+- figure out exactly how prisma works
+  - create tables for: users
+- set up a user sign up + login system
+- create a page/form where logged in users can upload a file
 
 
 ## Useful commands/other info
