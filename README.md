@@ -31,8 +31,8 @@ Note: if you want to see the tables synced over to the PostGreSQL DB, you need t
 
 `npx prisma` to view some handy commands + check if installed correctly (optional)<br>
 
-`npx prisma migrate dev --name init` to migrate/sync schema tables over to DB (`--name init` just names the migration "init" and is not needed after the first migration)<br>
 `npx prisma generate` to generate Prisma schema tables + files<br>
+`npx prisma migrate dev --name "<migration name>"` to migrate/sync schema tables over to DB (`{migration name}` is like a git commit message, it describes the changes made to the table structure)<br>
 
 `node ./lib/script.js` to run script.js, adding a new user to the DB table and printing all users to terminal<br>
 `npx prisma studio` opens a browser visual of DB table<br>

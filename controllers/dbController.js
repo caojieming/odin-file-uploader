@@ -5,8 +5,9 @@ import passport from "../auth/authController.js";
 
 
 async function openHome(req, res) {
-  const messages = await db.getAllMessages();
-  res.render("index", { user: req.user, messages: messages });
+  // const messages = await db.getAllMessages();
+  // res.render("index", { user: req.user, messages: messages });
+  res.render("index", { user: req.user });
 }
 
 

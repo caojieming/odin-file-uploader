@@ -62,7 +62,7 @@ async function main() {
   else if(argv.length < 3) {
     // default to .env DB
     client = new Client({
-      connectionString: process.env.LOCAL_DB_URL,
+      connectionString: process.env.DATABASE_URL,
     });
   }
   else {

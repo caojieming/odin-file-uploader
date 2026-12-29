@@ -2,7 +2,6 @@
 process.loadEnvFile();
 
 import path from "node:path";
-import { Pool } from "pg";
 import express from "express";
 import expressSession from "express-session";
 import { PrismaSessionStore } from '@quixo3/prisma-session-store';
@@ -10,11 +9,6 @@ import { PrismaSessionStore } from '@quixo3/prisma-session-store';
 import passport from "./auth/authController.js";
 import { prisma } from "./lib/prisma.js";
 
-
-const pool = new Pool({
-  // add your configuration
-  connectionString: process.env.DATABASE_URL
-});
 
 // standard express app setup
 const app = express();

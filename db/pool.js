@@ -7,7 +7,7 @@ function getPool() {
   // default "npm run app" has 2 arguments: [0] node and [1] app.js
   if(argv.length < 3) {
     return new Pool({
-      connectionString: process.env.LOCAL_DB_URL
+      connectionString: process.env.DATABASE_URL
     });
   }
   else if(argv.length > 3) {
