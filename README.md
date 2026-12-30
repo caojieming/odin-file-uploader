@@ -2,18 +2,19 @@
 
 Basically a stripped down version of Google Drive (or any other personal storage service).
 
-Deployed and live at: 
+Deployed and live at: (not ready yet)
 
 TODO:
-- try to sort out the mess that Prisma 7/8 is causing in my packages
+- figure out exactly how prisma works
+  - create tables for: users, files
+- set up a user sign up + login system
+- create a page/form where logged in users can upload a file
+
+Notes:
+- there is a mess that Prisma 7/8 is causing in my packages
   - AFAIK, some packages (effect, mysql2) have security patches that work with Prisma 8, but I'm using Prisma 7; the only way to fix this is to wait for a Prisma 7 patch
   - for now (workaround), I've added overrides for the packages connected to the Prisma 8 patch
     - every now and then, remove those overrides to check if Prisma 7 has patched itself
-- make a homepage (or a temporary page to test/implement things)
-- figure out exactly how prisma works
-  - create tables for: users
-- set up a user sign up + login system
-- create a page/form where logged in users can upload a file
 
 
 ## Useful commands/other info
@@ -26,7 +27,7 @@ Main schema is in `./prisma/schema.prisma`<br>
 Connector/adapter (from this local project's prisma to DB) is in `./lib/prisma.js`<br>
 Prisma code (to add entries/query the DB) is in `./script.js`<br>
 
-Note: if you want to see the tables synced over to the PostGreSQL DB, you need to prefix the table name with `public.` and use quotes around the table name. For example: `select * from public."Post";`<br><br>
+Note: if you want to see the tables synced over to the PostGreSQL DB in PosteGre, you need to prefix the table name with `public.` and use quotes around the table name. For example: `select * from public."Post";`<br><br>
 
 
 `npx prisma` to view some handy commands + check if installed correctly (optional)<br>

@@ -20,19 +20,32 @@ model Session {
 }
 
 
+/*
+Guide:
+- adding a ? to the end of the field's type means optional/nullable
+- @id is how to label a primary key
+*/
 
 model User { 
-  id    Int     @id @default(autoincrement()) 
-  email String  @unique
-  name  String?
-  posts Post[]
-} 
-
-model Post { 
   id        Int     @id @default(autoincrement()) 
-  title     String
+  name      String
+  username  String  @unique
+  password  String
+
+  // holds files, 1 user to many files
+  files     File[]
+}
+
+model File { 
+  id Int @id @default(autoincrement())
+
+  // this is Prisma's relation field, which helps connect to foreign tables
+  owner User @relation(fields: [ownerId], references: [id])
+  // this is the actual foreign key column/field in the DB
+  ownerId Int
+
+  title String
+  dateUploaded DateTime @default(now()) @db.Timestamptz(6)
+  // probably not correct typing, figure out and change later
   content   String?
-  published Boolean @default(false) 
-  author    User    @relation(fields: [authorId], references: [id]) 
-  authorId  Int
 }
